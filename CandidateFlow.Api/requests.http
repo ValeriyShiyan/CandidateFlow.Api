@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:5000
+
+### Health check
+GET {{baseUrl}}/health
+
+### List all candidates
+GET {{baseUrl}}/api/candidates
+
+### Filter by stage
+GET {{baseUrl}}/api/candidates?stage=TestTask
+
+### Search candidates
+GET {{baseUrl}}/api/candidates?search=ivan
+
+### Create candidate
+POST {{baseUrl}}/api/candidates
+Content-Type: application/json
+
+{
+  "fullName": "Валерий Шиян",
+  "email": "valeriy@example.com",
+  "telegram": "@ValeriyShiyan",
+  "vacancy": ".NET Developer Intern"
+}
+
+### Move candidate to screening
+PUT {{baseUrl}}/api/candidates/3/stage
+Content-Type: application/json
+
+{
+  "stage": "Screening",
+  "comment": "Проверили анкету, можно звать дальше."
+}
+
+### Add comment
+POST {{baseUrl}}/api/candidates/3/comments
+Content-Type: application/json
+
+{
+  "text": "Кандидат готов уделять стажировке 30+ часов в неделю."
+}
+
+### Stats
+GET {{baseUrl}}/api/stats
